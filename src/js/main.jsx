@@ -10,9 +10,13 @@ import '../styles/index.css'
 
 // components
 import Home from './components/Home';
+import Timer from './components/Timer';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Home/>
-  </React.StrictMode>,
+const root = ReactDOM.createRoot(document.getElementById('root'))
+let contador = 0
+setInterval(()=>{
+  contador ++
+  root.render(
+    <Timer numero = {contador}/>
 )
+},1000)
